@@ -14,22 +14,10 @@ conda env create -f environment.yml
 
 ## แหล่งข้อมูล
 
-- **แหล่งที่มา:** ระบบรายงานสถานการณ์และคุณภาพอากาศประเทศไทย **Air4Thai** โดย **กรมควบคุมมลพิษ (Pollution Control Department: PCD)**
-- **เว็บไซต์:** https://air4thai.pcd.go.th/
-- **API Endpoint:** `https://air4thai.pcd.go.th/services/getNewAQI_JSON.php`
-- **รูปแบบข้อมูล:** JSON
-- **ประเภทข้อมูล:** PM2.5, PM10, O3, CO, NO2, SO2 และ AQI
-- **ความถี่การอัปเดต:** ประมาณรายชั่วโมง
-
-### ผลการตรวจ robots.txt
-
-- **URL ที่ตรวจสอบ:** `https://air4thai.pcd.go.th/robots.txt`
-- **ผลการตรวจสอบ:** เซิร์ฟเวอร์ตอบกลับ Not Found (404) ไม่พบไฟล์ robots.txt
-- การไม่พบไฟล์ robots.txt ไม่สามารถใช้สรุปได้ว่าเว็บไซต์อนุญาตให้เข้าถึงข้อมูลโดยไม่มีข้อจำกัด
-- โครงการนี้ใช้ข้อมูลเพื่อการศึกษาและอ้างอิงแหล่งข้อมูลจากกรมควบคุมมลพิษ
-
-### เงื่อนไขการใช้งานและการอ้างอิง
-
-- ใช้ข้อมูลเพื่อการศึกษาและวิเคราะห์
-- อ้างอิงแหล่งข้อมูลจากกรมควบคุมมลพิษและระบบ Air4Thai
-- ไม่บิดเบือนข้อมูล และควรตรวจสอบข้อมูลล่าสุดจากแหล่งข้อมูลต้นทาง
+- **Air4Thai** โดยกรมควบคุมมลพิษ (Pollution Control Department: PCD) — https://air4thai.pcd.go.th/
+- Endpoint ที่ใช้: `https://air4thai.pcd.go.th/services/getNewAQI_JSON.php` (ไม่ต้องใช้ API key)
+- ดึงด้วย `src/fetch_air4thai.py` ระบุ User-Agent ของโครงการ มี timeout และ retry เฉพาะ Connection Error, Timeout และ HTTP 429/5xx
+- ไฟล์ JSON ดิบเก็บใน `data/raw/` ในเครื่องเท่านั้น ไม่ commit ขึ้น Git
+- **ผลตรวจ robots.txt (2026-11-28):** `https://air4thai.pcd.go.th/robots.txt` ตอบ 404 Not Found (ไม่มีไฟล์) ซึ่งไม่ได้แปลว่าดึงข้อมูลได้โดยไม่มีข้อจำกัด
+- **เงื่อนไขการใช้งาน:** ไม่พบหน้าเงื่อนไขการใช้งานที่ระบุชัดเจนสำหรับ endpoint นี้ จึงใช้เพื่อการศึกษา ไม่บิดเบือนข้อมูล และจำกัดความถี่การเรียกใช้
+- **การอ้างอิง:** ที่มาข้อมูล: กรมควบคุมมลพิษ, Air4Thai (air4thai.pcd.go.th), ดึงข้อมูลเมื่อ [วันที่ เวลา]

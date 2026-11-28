@@ -12,14 +12,14 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import requests
-
 # รองรับใบรับรอง SSL ของระบบ
 try:
     import truststore
     truststore.inject_into_ssl()
 except ImportError:
     pass
+
+import requests
 
 
 # ==========================================
