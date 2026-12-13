@@ -13,3 +13,12 @@
 - เครื่องมือ: Claude
 - ใช้ช่วย: อธิบายขั้นตอนแล็บ, สร้างโค้ด mapping จังหวัด → ภาค, แก้ load_duckdb.py (ชื่อไฟล์ raw และชื่อจังหวัด), ร่าง SQL และคำอธิบายผลใน notebook, ร่างข้อความใน README.md
 - การตรวจสอบ: รันโหลด --sample ซ้ำได้ 333704 แถวเท่าเดิม, หลังดึงเพิ่มได้ 333881 แถว, แถวซ้ำ = 0, สถานีไม่มีภาค = 0, notebook รันผ่านด้วย nbconvert และอ่าน Parquet กลับได้ 333881 แถว
+
+## 2026-12-14 (Lab 5)
+
+- เครื่องมือ: Gemini (Antigravity)
+- ใช้ช่วย: ตรวจประวัติ Git กันข้อมูลหลุด, อัปเดต `src/load_duckdb.py` (แยกตาราง `aqi_latest`, แก้ชื่อจังหวัดด้วย `to_province()`/`PROVINCE_ALIASES`, สร้าง view `daily_pm25`), ร่างและรัน `notebooks/05_wrangling.ipynb`, และปรับ `questions.md` เพิ่มส่วนช่วงสำรวจ/เกณฑ์ความครบถ้วน Lab 5
+- การตรวจสอบ: รัน `python src/load_duckdb.py --sample` สองครั้งได้จำนวนแถวเท่าเดิม (`measurements` 333,216, `daily_pm25` 13,884, `aqi_latest` 843, `no_region` 0), จำลองเกณฑ์ sample-only และ raw-sample (`aqi_latest` 178 แถว), และรัน `notebooks/05_wrangling.ipynb` ครบทุก cell ผ่าน `nbconvert` สร้าง `daily_explore.parquet` `(10858, 10)` สำเร็จ
+- เครื่องมือ: Claude (แชต)
+- ใช้ช่วย: อธิบายภาพรวมของ Lab 5, ร่างพรอมต์สั่ง agent, ตรวจรายงานผลของ agent เทียบกับเกณฑ์ในหน้า lab
+- การตรวจสอบ: อ่านผลรันและตัวเลขที่ agent รายงาน เทียบกับค่าคาดหวังในหน้า lab ด้วยตนเอง
